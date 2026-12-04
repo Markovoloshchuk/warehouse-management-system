@@ -6,6 +6,7 @@ import com.wms.product.mapper.ProductMapper;
 import com.wms.product.repository.ProductRepository;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -63,6 +64,7 @@ public class ProductService {
         return productMapper.toDto(updatedProduct);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void deleteProduct(Long id) {
         Product product = findProductOrThrow(id);
