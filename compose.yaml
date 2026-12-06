@@ -9,6 +9,7 @@ services:
       - "127.0.0.1:8180:8080"
     volumes:
       - keycloak_data:/opt/keycloak/data
+      - ./keycloak/themes:/opt/keycloak/themes:ro
     restart: unless-stopped
 
 volumes:
