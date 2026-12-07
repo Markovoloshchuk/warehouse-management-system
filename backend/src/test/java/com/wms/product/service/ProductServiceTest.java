@@ -58,6 +58,43 @@ class ProductServiceTest {
         verify(productRepository).findAll();
     }
 
+
+    @Test
+    void createProduct_propagatesExceptionWhenSavingFails() {
+        ProductDto inputDto = createProductDto(null);
+        Product newProduct = createProductEntity(null);
+
+        IllegalStateException persistenceException =
+                new IllegalStateException("Simulated persistence failure");
+
+        when(productMapper.toEntity(inputDto)).thenReturn(newProduct);
+        when(productRepository.save(newProduct))
+                .thenThrow(persistenceException);
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> productService.createProduct(inputDto)
+        );
+
+        assertSame(persistenceException, exception);
+
+        verify(productMapper).toEntity(inputDto);
+        verify(productRepository).save(newProduct);
+        verify(productMapper, never()).toDto(any());
+    }
+
+    @Test
+    void getAllProducts_returnsEmptyListWhenNoProductsExist() {
+        when(productRepository.findAll()).thenReturn(List.of());
+
+        List<ProductDto> result = productService.getAllProducts();
+
+        assertEquals(List.of(), result);
+
+        verify(productRepository).findAll();
+        verifyNoInteractions(productMapper);
+    }
+
     @Test
     void getProductById_returnsProductWhenFound() {
         Long productId = 1L;

@@ -105,6 +105,95 @@ class ProductControllerTest {
         verifyNoInteractions(productService);
     }
 
+
+    @Test
+    void createProduct_returns400WhenQuantityIsMissing()
+            throws Exception {
+
+        String invalidJson = """
+        {
+            "sku": "SKU-001",
+            "name": "Test product",
+            "price": 19.99
+        }
+        """;
+
+        mockMvc.perform(post("/api/products")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidJson))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(productService);
+    }
+
+
+    @Test
+    void createProduct_returns400WhenPriceIsMissing()
+            throws Exception {
+
+        String invalidJson = """
+        {
+            "sku": "SKU-001",
+            "name": "Test product",
+            "quantity": 10
+        }
+        """;
+
+        mockMvc.perform(post("/api/products")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidJson))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(productService);
+    }
+
+
+    @Test
+    void createProduct_returns400WhenPriceIsNegative()
+            throws Exception {
+
+        String invalidJson = """
+        {
+            "sku": "SKU-001",
+            "name": "Test product",
+            "quantity": 10,
+            "price": -0.01
+        }
+        """;
+
+        mockMvc.perform(post("/api/products")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidJson))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(productService);
+    }
+
+
+    @Test
+    void createProduct_acceptsZeroQuantityAndPrice()
+            throws Exception {
+
+        when(productService.createProduct(any(ProductDto.class)))
+                .thenReturn(createProductDto(1L));
+
+        String boundaryJson = """
+        {
+            "sku": "SKU-001",
+            "name": "Test product",
+            "quantity": 0,
+            "price": 0.00
+        }
+        """;
+
+        mockMvc.perform(post("/api/products")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(boundaryJson))
+                .andExpect(status().isCreated());
+
+        verify(productService).createProduct(any(ProductDto.class));
+    }
+
     @Test
     void updateProduct_returns400WhenNameIsBlank()
             throws Exception {
