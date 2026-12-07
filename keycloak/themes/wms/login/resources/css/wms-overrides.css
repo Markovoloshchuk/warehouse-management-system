@@ -1,0 +1,103 @@
+/* WMS custom Keycloak login theme */
+
+body.login-pf {
+    background:
+            radial-gradient(
+                    circle at 15% 10%,
+                    rgba(87, 126, 190, 0.22),
+                    transparent 35%
+            ),
+            linear-gradient(135deg, #172d4f 0%, #243f69 55%, #315481 100%);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Login page layout */
+
+.pf-v5-c-login {
+    min-height: 100vh;
+}
+
+.pf-v5-c-login__main {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(5, 18, 40, 0.28);
+}
+
+/* Heading */
+
+.pf-v5-c-login__main-header {
+    padding: 30px 32px 12px;
+}
+
+.pf-v5-c-title {
+    color: #172033;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+/* Form */
+
+.pf-v5-c-login__main-body {
+    padding: 20px 32px 32px;
+}
+
+.pf-v5-c-form-control {
+    min-height: 46px;
+    border: 1px solid #d7dfeb;
+    border-radius: 9px;
+    background: #fbfcfe;
+    box-shadow: none;
+}
+
+.pf-v5-c-form-control:focus {
+    border-color: #234b8c;
+    box-shadow: 0 0 0 3px rgba(35, 75, 140, 0.12);
+}
+
+/* Primary button */
+
+.pf-v5-c-button.pf-m-primary {
+    min-height: 46px;
+    border-radius: 9px;
+    background: #234b8c;
+    font-weight: 700;
+    transition: background 0.15s ease;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+    background: #193b73;
+}
+
+/* Alerts */
+
+.pf-v5-c-alert {
+    border-radius: 9px;
+}
+
+/* Links */
+
+.pf-v5-c-login a {
+    color: #234b8c;
+    font-weight: 600;
+}
+
+.pf-v5-c-login a:hover {
+    color: #193b73;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    .pf-v5-c-login__main {
+        border-radius: 14px;
+        margin: 12px;
+    }
+
+    .pf-v5-c-login__main-header,
+    .pf-v5-c-login__main-body {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
