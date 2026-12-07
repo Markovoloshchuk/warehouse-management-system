@@ -2,6 +2,7 @@ package com.wms.product.controller;
 
 import com.wms.product.dto.ProductDto;
 import com.wms.product.service.ProductService;
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +38,7 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(
-            @RequestBody ProductDto productDto
+            @Valid @RequestBody ProductDto productDto
     ) {
         ProductDto createdProduct =
                 productService.createProduct(productDto);
@@ -50,7 +51,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updateProduct(
             @PathVariable Long id,
-            @RequestBody ProductDto productDto
+            @Valid @RequestBody ProductDto productDto
     ) {
         return ResponseEntity.ok(
                 productService.updateProduct(id, productDto)
