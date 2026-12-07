@@ -22,3 +22,10 @@ A semester project for managing warehouse products.
 ## Project Status
 
 Initial project setup.
+
+## Authentication
+
+Authentication and authorization are implemented using Keycloak.
+
+See [Keycloak Configuration](docs/KEYCLOAK.md) for Realm setup,
+export/import instructions, and environment variables.
