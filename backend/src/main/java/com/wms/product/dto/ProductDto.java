@@ -1,14 +1,40 @@
+
 package com.wms.product.dto;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
 public class ProductDto {
 
     private Long id;
+
+    @NotBlank(message = "SKU must not be blank")
+    @Size(max = 64, message = "SKU must not exceed 64 characters")
     private String sku;
+
+    @NotBlank(message = "Product name must not be blank")
+    @Size(max = 255, message = "Product name must not exceed 255 characters")
     private String name;
+
     private String description;
+
+    @NotNull(message = "Quantity is required")
+    @PositiveOrZero(message = "Quantity cannot be negative")
     private Integer quantity;
+
+    @NotNull(message = "Price is required")
+    @DecimalMin(value = "0.00", message = "Price cannot be negative")
+    @Digits(
+            integer = 10,
+            fraction = 2,
+            message = "Price must have at most 10 integer digits and 2 decimal places"
+    )
     private BigDecimal price;
 
     public ProductDto() {
