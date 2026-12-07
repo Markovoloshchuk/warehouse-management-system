@@ -1,6 +1,8 @@
 
 package com.wms.security;
 
+import com.wms.common.web.argumentresolver.CurrentUsernameArgumentResolver;
+import com.wms.config.CurrentUsernameWebMvcConfig;
 import com.wms.config.SecurityConfig;
 import com.wms.product.entity.Product;
 import com.wms.product.mapper.ProductMapper;
@@ -37,7 +39,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Import({
         SecurityConfig.class,
-        ProductService.class
+        ProductService.class,
+        CurrentUsernameWebMvcConfig.class,
+        CurrentUsernameArgumentResolver.class
 })
 @TestPropertySource(properties = {
         "spring.security.oauth2.client.registration.keycloak.client-secret=test-secret",
