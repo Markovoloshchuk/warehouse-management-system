@@ -11,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -35,6 +36,7 @@ class ProductServiceTest {
     @InjectMocks
     private ProductService productService;
 
+
     @Test
     void getAllProducts_returnsMappedProducts() {
         Product firstProduct = createProductEntity(1L);
@@ -56,8 +58,20 @@ class ProductServiceTest {
         assertSame(secondDto, result.get(1));
 
         verify(productRepository).findAll();
-    }
 
+        ArgumentCaptor<Product> productCaptor =
+                ArgumentCaptor.forClass(Product.class);
+
+        verify(productMapper, times(2)).toDto(productCaptor.capture());
+
+        List<Product> mappedProducts = productCaptor.getAllValues();
+
+        assertEquals(2, mappedProducts.size());
+        assertSame(firstProduct, mappedProducts.get(0));
+        assertSame(secondProduct, mappedProducts.get(1));
+
+        verifyNoMoreInteractions(productRepository, productMapper);
+    }
 
     @Test
     void createProduct_propagatesExceptionWhenSavingFails() {
