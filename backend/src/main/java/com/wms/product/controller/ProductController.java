@@ -1,7 +1,10 @@
+
 package com.wms.product.controller;
 
+import com.wms.common.web.annotation.WmsRestController;
 import com.wms.product.dto.ProductDto;
 import com.wms.product.service.ProductService;
+
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
@@ -10,8 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/products")
+@WmsRestController("/api/products")
 public class ProductController {
 
     private final ProductService productService;
